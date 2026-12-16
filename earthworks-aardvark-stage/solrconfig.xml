@@ -110,9 +110,7 @@
       <str name="q.alt">*:*</str>
       <str name="qf">
         text^1
-        id^1
         dct_description_tmi^2
-        dct_identifier_tmi^2
         dct_creator_tmi^3
         dct_publisher_tmi^3
         dct_isPartOf_tmi^4
@@ -120,15 +118,13 @@
         dct_spatial_tmi^5
         dct_temporal_tmi^5
         dct_title_ti^6
-        dct_accessRights_ti^7
-        dct_provider_ti^8
         gbl_resourceClass_tmi^9
         gbl_resourceType_tmi^9
+        id^10
       </str>
       <str name="pf"><!-- phrase boost within result set -->
         text^1
         dct_description_tmi^2
-        dct_identifier_tmi^2
         dct_creator_tmi^3
         dct_publisher_tmi^3
         dct_isPartOf_tmi^4
@@ -136,8 +132,6 @@
         dct_spatial_tmi^5
         dct_temporal_tmi^5
         dct_title_ti^6
-        dct_accessRights_ti^7
-        dct_provider_ti^8
         gbl_resourceClass_tmi^9
         gbl_resourceType_tmi^9
       </str>
