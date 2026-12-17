@@ -189,10 +189,6 @@
     <dynamicField name="*_bbox" type="bbox" stored="true" indexed="true" />
 
 
-    <!-- suggest and spelling -->
-    <dynamicField name="*spell" type="textSpell" indexed="true" stored="false" multiValued="true" />
-    <dynamicField name="*suggest" type="textSuggest" indexed="true" stored="false" multiValued="true" />
-
     <!-- you must define copyField source and dest fields explicity or schemaBrowser doesn't work -->
     <field name="all_text" type="text_en" stored="false" indexed="true" multiValued="true" termVectors="true" termPositions="true" termOffsets="true"/>
 
@@ -210,32 +206,12 @@
   <copyField source="*_ssim" dest="all_text" maxChars="3000"/>
   <copyField source="*_si" dest="all_text" maxChars="3000"/>
 
-  <copyField source="*_tsim" dest="suggest"/>
-  <copyField source="*_tesim" dest="suggest"/>
-  <copyField source="*_ssim" dest="suggest"/>
-  <copyField source="*_si" dest="suggest"/>
-
-  <copyField source="*_tsim" dest="spell"/>
-  <copyField source="*_tesim" dest="spell"/>
-  <copyField source="*_ssim" dest="spell"/>
-  <copyField source="*_si" dest="spell"/>
-
   <!-- For search, we want tokenized/text versions of specific string fields -->
   <copyField source="creators_ssim" dest="creators_tsim"/>
   <copyField source="contributors_ssim" dest="contributors_tsim"/>
   <copyField source="subjects_ssim" dest="subjects_tsim"/>
   <copyField source="funders_ssim" dest="funders_tsim"/>
   <copyField source="publisher_ssi" dest="publisher_tsi"/>
-
-  <!-- These are used for field-specific spellchecking and search -->
-  <copyField source="creators_ssim" dest="author_spell"/>
-  <copyField source="contributors_ssim" dest="author_spell"/>
-  <copyField source="subjects_ssim" dest="subject_spell"/>
-  <copyField source="title_tsim" dest="title_spell"/>
-  <copyField source="subtitle_tsim" dest="title_spell"/>
-  <copyField source="alternative_title_tsim" dest="title_spell"/>
-  <copyField source="translated_title_tsim" dest="title_spell"/>
-  <copyField source="other_title_tsim" dest="title_spell"/>
 
 
   <types>
@@ -369,23 +345,6 @@
       <analyzer>
         <tokenizer class="solr.KeywordTokenizerFactory"/>
       </analyzer>
-    </fieldType>
-
-    <fieldType name="textSpell" class="solr.TextField" positionIncrementGap="100" >
-      <analyzer>
-        <tokenizer class="solr.StandardTokenizerFactory"/>
-        <filter class="solr.StopFilterFactory" ignoreCase="true" words="stopwords.txt"/>
-        <filter class="solr.LowerCaseFilterFactory"/>
-        <filter class="solr.RemoveDuplicatesTokenFilterFactory"/>
-      </analyzer>
-    </fieldType>
-
-    <fieldType  name="textSuggest" class="solr.TextField" positionIncrementGap="100">
-       <analyzer>
-          <tokenizer class="solr.KeywordTokenizerFactory"/>
-          <filter class="solr.LowerCaseFilterFactory"/>
-          <filter class="solr.RemoveDuplicatesTokenFilterFactory"/>
-       </analyzer>
     </fieldType>
 
     <!-- queries for paths match documents at that path, or in descendent paths -->
