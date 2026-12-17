@@ -189,9 +189,8 @@
     <dynamicField name="*_bbox" type="bbox" stored="true" indexed="true" />
 
 
-    <!-- suggest and spelling -->
+    <!-- spelling -->
     <dynamicField name="*spell" type="textSpell" indexed="true" stored="false" multiValued="true" />
-    <dynamicField name="*suggest" type="textSuggest" indexed="true" stored="false" multiValued="true" />
 
     <!-- you must define copyField source and dest fields explicity or schemaBrowser doesn't work -->
     <field name="all_text" type="text_en" stored="false" indexed="true" multiValued="true" termVectors="true" termPositions="true" termOffsets="true"/>
@@ -209,11 +208,6 @@
   <copyField source="*_tesim" dest="all_text" maxChars="3000"/>
   <copyField source="*_ssim" dest="all_text" maxChars="3000"/>
   <copyField source="*_si" dest="all_text" maxChars="3000"/>
-
-  <copyField source="*_tsim" dest="suggest"/>
-  <copyField source="*_tesim" dest="suggest"/>
-  <copyField source="*_ssim" dest="suggest"/>
-  <copyField source="*_si" dest="suggest"/>
 
   <copyField source="*_tsim" dest="spell"/>
   <copyField source="*_tesim" dest="spell"/>
@@ -378,14 +372,6 @@
         <filter class="solr.LowerCaseFilterFactory"/>
         <filter class="solr.RemoveDuplicatesTokenFilterFactory"/>
       </analyzer>
-    </fieldType>
-
-    <fieldType  name="textSuggest" class="solr.TextField" positionIncrementGap="100">
-       <analyzer>
-          <tokenizer class="solr.KeywordTokenizerFactory"/>
-          <filter class="solr.LowerCaseFilterFactory"/>
-          <filter class="solr.RemoveDuplicatesTokenFilterFactory"/>
-       </analyzer>
     </fieldType>
 
     <!-- queries for paths match documents at that path, or in descendent paths -->
